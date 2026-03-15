@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Unvarnished Interiors - Jack Baruch, MD</title>
+  <meta name="description" content="The Unvarnished Interiors: Notes from a Life Examined. A reflective work on aging, self-examination, and the enduring life of the psyche by Jack Baruch, MD.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --cream: #FAF7F2;
+      --dark: #2C2825;
+      --warm-gray: #6B635B;
+      --accent: #8B7355;
+      --light-border: #E8E2D9;
+      --white: #FFFFFF;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--dark);
+      background-color: var(--cream);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(250, 247, 242, 0.95);
+      backdrop-filter: blur(10px);
+      z-index: 100;
+      border-bottom: 1px solid var(--light-border);
+    }
+
+    nav .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav .site-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--dark);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--warm-gray);
+      font-size: 0.85rem;
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--dark);
+    }
+
+    /* Hamburger button */
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+      z-index: 101;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--dark);
+      margin: 5px 0;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6rem 2rem 4rem;
+    }
+
+    .hero-content {
+      max-width: 1100px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .hero-text h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.5rem;
+      font-weight: 400;
+      line-height: 1.15;
+      margin-bottom: 0.5rem;
+      color: var(--dark);
+    }
+
+    .hero-text .subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--accent);
+      margin-bottom: 2rem;
+    }
+
+    .hero-text .description {
+      font-size: 1rem;
+      color: var(--warm-gray);
+      margin-bottom: 2.5rem;
+      max-width: 480px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 2.5rem;
+      background: var(--dark);
+      color: var(--cream);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .btn:hover {
+      background: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .book-image-wrapper {
+      display: flex;
+      justify-content: center;
+    }
+
+    .book-image-wrapper img {
+      max-width: 360px;
+      width: 100%;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Section shared */
+    section {
+      padding: 6rem 2rem;
+    }
+
+    .section-inner {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 400;
+      text-align: center;
+      margin-bottom: 3rem;
+      color: var(--dark);
+    }
+
+    /* Core Idea */
+    .core-idea {
+      background: var(--white);
+      border-top: 1px solid var(--light-border);
+      border-bottom: 1px solid var(--light-border);
+    }
+
+    .core-idea .lead {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-style: italic;
+      text-align: center;
+      color: var(--accent);
+      margin-bottom: 2rem;
+      line-height: 1.5;
+    }
+
+    .core-idea p {
+      color: var(--warm-gray);
+      font-size: 1rem;
+      margin-bottom: 1.2rem;
+      text-align: center;
+    }
+
+    /* Testimonials */
+    .testimonials {
+      background: var(--cream);
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .testimonial {
+      padding: 2rem;
+      border: 1px solid var(--light-border);
+      background: var(--white);
+    }
+
+    .testimonial p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--warm-gray);
+      line-height: 1.6;
+    }
+
+    .testimonial.featured {
+      grid-column: 1 / -1;
+      text-align: center;
+      border: none;
+      background: transparent;
+      padding: 2rem 3rem;
+    }
+
+    .testimonial.featured p {
+      font-size: 1.3rem;
+      color: var(--dark);
+    }
+
+    /* About */
+    .about {
+      background: var(--white);
+      border-top: 1px solid var(--light-border);
+      border-bottom: 1px solid var(--light-border);
+    }
+
+    .about-content {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .author-photo {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      filter: grayscale(20%);
+    }
+
+    .about-text h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 400;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-text p {
+      color: var(--warm-gray);
+      font-size: 1rem;
+      margin-bottom: 1.2rem;
+    }
+
+    /* CTA */
+    .cta {
+      text-align: center;
+      padding: 5rem 2rem;
+    }
+
+    .cta .section-title {
+      margin-bottom: 1rem;
+    }
+
+    .cta p {
+      color: var(--warm-gray);
+      margin-bottom: 2rem;
+      font-size: 1rem;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid var(--light-border);
+      font-size: 0.8rem;
+      color: var(--warm-gray);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hamburger {
+        display: block;
+      }
+
+      nav ul {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        background: rgba(250, 247, 242, 0.98);
+        backdrop-filter: blur(10px);
+        padding: 1.5rem 2rem;
+        gap: 0;
+        border-bottom: 1px solid var(--light-border);
+      }
+
+      nav ul.open {
+        display: flex;
+      }
+
+      nav ul li {
+        border-bottom: 1px solid var(--light-border);
+      }
+
+      nav ul li:last-child {
+        border-bottom: none;
+      }
+
+      nav ul a {
+        display: block;
+        padding: 1rem 0;
+        font-size: 0.9rem;
+      }
+
+      .hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 2.5rem;
+      }
+
+      .hero-text .description {
+        max-width: 100%;
+      }
+
+      .hero {
+        padding-top: 6rem;
+        min-height: auto;
+      }
+
+      .hero-text h1 {
+        font-size: 2.4rem;
+      }
+
+      .hero-text .subtitle {
+        font-size: 1.2rem;
+      }
+
+      .book-image-wrapper {
+        order: -1;
+      }
+
+      .book-image-wrapper img {
+        max-width: 240px;
+      }
+
+      section {
+        padding: 4rem 1.5rem;
+      }
+
+      .section-title {
+        font-size: 1.8rem;
+        margin-bottom: 2rem;
+      }
+
+      .core-idea .lead {
+        font-size: 1.25rem;
+      }
+
+      .testimonial-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .testimonial.featured {
+        padding: 1.5rem 0.5rem;
+      }
+
+      .testimonial.featured p {
+        font-size: 1.1rem;
+      }
+
+      .about-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .author-photo {
+        max-width: 220px;
+        margin: 0 auto;
+      }
+
+      .about-text h3 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="site-name">Jack Baruch, MD</a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul id="nav-menu">
+        <li><a href="#book">Book</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="https://www.amazon.com/UNVARNISHED-INTERIORS-NOTES-LIFE-EXAMINED/dp/B0GGT1FH3G/ref=sr_1_1?crid=OD44KQ2FOUSS&dib=eyJ2IjoiMSJ9.ZzYWjT_4NOVH7phzZt2POQ.Vh0esWqUhcU_U9XtlnNSJgVXKCC8dmy_Oy3nvNA4muU&dib_tag=se&keywords=the+unvarnished+interiors+by+jack+baruch&qid=1773572951&sprefix=%2Caps%2C185&sr=8-1" target="_blank" rel="noopener">Buy</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="hero" id="book">
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1>The Unvarnished Interiors</h1>
+        <p class="subtitle">Notes from a Life Examined</p>
+        <p class="description">A collection of short, candid essays by a veteran psychiatrist who turns the analytic lens inward. Drawing on decades of clinical practice and lived experience, the book explores aging, illness, regret, desire, loss, and hope as they are felt - not theorized, sentimentalized, or smoothed over.</p>
+        <a href="https://www.amazon.com/UNVARNISHED-INTERIORS-NOTES-LIFE-EXAMINED/dp/B0GGT1FH3G/ref=sr_1_1?crid=OD44KQ2FOUSS&dib=eyJ2IjoiMSJ9.ZzYWjT_4NOVH7phzZt2POQ.Vh0esWqUhcU_U9XtlnNSJgVXKCC8dmy_Oy3nvNA4muU&dib_tag=se&keywords=the+unvarnished+interiors+by+jack+baruch&qid=1773572951&sprefix=%2Caps%2C185&sr=8-1" class="btn" target="_blank" rel="noopener">Available on Amazon</a>
+      </div>
+      <div class="book-image-wrapper">
+        <img src="https://images.squarespace-cdn.com/content/v1/699784090453e869072168cb/7d6bc94e-cbd3-4094-bd5d-b744734b7ff2/Book+Cover+for+website+IMG_5955.jpeg" alt="The Unvarnished Interiors book cover">
+      </div>
+    </div>
+  </section>
+
+  <section class="core-idea" id="core-idea">
+    <div class="section-inner">
+      <p class="lead">What happens when a psychiatrist stops interpreting others and begins interpreting himself?</p>
+      <p>The Unvarnished Interiors is grounded in a simple but uncommon premise: that the tools of psychological observation can be applied inward with the same rigor, humility, and honesty usually reserved for patients. Rather than offering advice or conclusions, the book bears witness to the ongoing work of self-examination - acknowledging unresolved conflicts, vulnerabilities, and contradictions as integral to being human.</p>
+      <p>The essays suggest that psychological life does not diminish with age; it deepens, sharpens, and often becomes more urgent.</p>
+    </div>
+  </section>
+
+  <section class="testimonials" id="reviews">
+    <h2 class="section-title">What Readers Are Saying</h2>
+    <div class="testimonial-grid">
+      <div class="testimonial featured">
+        <p>"Now, in his eighties, chastened and reflective, he arrives at a more spacious, almost Buddhist understanding of the self, poised between 'being nothing' and 'being everything.' The result is a warm, unsparing, and deeply human book - one to linger over and leaf through - offering the hard-won wisdom of an octogenarian still curious about what it means to be fully alive."</p>
+      </div>
+      <div class="testimonial">
+        <p>"While these essays allow us to observe and appreciate the inner workings of an exceptionally inquisitive mind, they also do something more generous: they spark the reader's own self-reflection, prompting us to consider who we are and why we act as we do."</p>
+      </div>
+      <div class="testimonial">
+        <p>"This book is like a box of exquisite Swiss chocolates or a bottle of a rare, well-aged wine - meant to be enjoyed slowly, with time to savor and contemplate. Many of the reflections will resonate strongly, and readers will likely return to favorite passages."</p>
+      </div>
+      <div class="testimonial">
+        <p>"By transparently examining his own motivations, defenses, and vulnerabilities, the author echoes the reflective stance at the core of psychoanalytic thinking and gently challenges the reader to engage in self-examination."</p>
+      </div>
+      <div class="testimonial">
+        <p>"Thought-provoking, candid, and quietly powerful - clinical clarity paired with emotional honesty."</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <h2 class="section-title">About the Author</h2>
+    <div class="about-content">
+      <img src="https://images.squarespace-cdn.com/content/v1/699784090453e869072168cb/e6f913bc-2080-42f4-9555-b6ec9d369b47/JB+photo+for+Website+IMG_5942+%28002%29.jpeg" alt="Jack Baruch, MD" class="author-photo">
+      <div class="about-text">
+        <h3>Jack Baruch, MD</h3>
+        <p>Dr. Baruch practiced psychiatry for over four decades. His clinical work focused on understanding the emotional lives of individuals across the lifespan, with particular attention to self-reflection, defense, loss, and resilience.</p>
+        <p>The Unvarnished Interiors is his first book. It reflects a long professional life devoted to listening - now directed inward.</p>
+        <p>Dr. Baruch occasionally participates in conversations and discussion-based gatherings focused on reflective writing, aging, and the psychological work of later life. His talks draw from the themes of The Unvarnished Interiors and are designed to invite conversation rather than instruction.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2 class="section-title">For readers who value clarity over comfort</h2>
+    <p>A reflective work on aging, self-examination, and the enduring life of the psyche.</p>
+    <a href="https://www.amazon.com/UNVARNISHED-INTERIORS-NOTES-LIFE-EXAMINED/dp/B0GGT1FH3G/ref=sr_1_1?crid=OD44KQ2FOUSS&dib=eyJ2IjoiMSJ9.ZzYWjT_4NOVH7phzZt2POQ.Vh0esWqUhcU_U9XtlnNSJgVXKCC8dmy_Oy3nvNA4muU&dib_tag=se&keywords=the+unvarnished+interiors+by+jack+baruch&qid=1773572951&sprefix=%2Caps%2C185&sr=8-1" class="btn" target="_blank" rel="noopener">Buy on Amazon</a>
+  </section>
+
+  <footer>
+    <p>&copy; <span id="year"></span> Jack Baruch, MD. All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('nav-menu');
+
+    hamburger.addEventListener('click', function () {
+      hamburger.classList.toggle('active');
+      navMenu.classList.toggle('open');
+    });
+
+    // Close menu when a nav link is clicked
+    navMenu.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        hamburger.classList.remove('active');
+        navMenu.classList.remove('open');
+      });
+    });
+  </script>
+
+</body>
+</html>
